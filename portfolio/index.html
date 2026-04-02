@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wasif Fazili Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+
+    /* Fade-in animation */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.8s ease-in-out;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Slide-in animation for moving bullets */
+    @keyframes slideIn {
+      0% { transform: translateX(-50px); opacity: 0; }
+      100% { transform: translateX(0); opacity: 1; }
+    }
+    .animate-slideIn {
+      animation: slideIn 0.8s forwards;
+    }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-400 { animation-delay: 0.4s; }
+    .delay-600 { animation-delay: 0.6s; }
+
+    /* Lightbox for project images */
+    .lightbox {
+      display: none; 
+      position: fixed; 
+      z-index: 50; 
+      padding-top: 60px; 
+      left: 0; top: 0; width: 100%; height: 100%; 
+      overflow: auto; background-color: rgba(0,0,0,0.9);
+    }
+    .lightbox img { margin: auto; display: block; max-width: 90%; max-height: 80%; }
+    .lightbox:target { display: block; }
+  </style>
+  <script>
+    // Tab switching for project details
+    function openTab(evt, tabName) {
+      const tabcontent = document.getElementsByClassName("tabcontent");
+      for (let i = 0; i < tabcontent.length; i++) tabcontent[i].style.display = "none";
+      const tablinks = document.getElementsByClassName("tablink");
+      for (let i = 0; i < tablinks.length; i++) {
+        tablinks[i].classList.remove("bg-gradient-to-r","from-blue-600","to-purple-600","text-white");
+        tablinks[i].classList.add("bg-gray-200","text-gray-700");
+      }
+      document.getElementById(tabName).style.display = "block";
+      evt.currentTarget.classList.remove("bg-gray-200","text-gray-700");
+      evt.currentTarget.classList.add("bg-gradient-to-r","from-blue-600","to-purple-600","text-white");
+    }
+
+    // Fade-in on scroll
+    document.addEventListener("DOMContentLoaded", () => {
+      const faders = document.querySelectorAll(".fade-in");
+      const appearOptions = { threshold: 0.3, rootMargin: "0px 0px -50px 0px" };
+      const appearOnScroll = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => { if(entry.isIntersecting){ entry.target.classList.add("visible"); observer.unobserve(entry.target); } });
+      }, appearOptions);
+      faders.forEach(fader => appearOnScroll.observe(fader));
+    });
+  </script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+<!-- Hero Section (Tighter Premium Layout) -->
+<section class="relative min-h-screen flex flex-col md:flex-row items-center justify-center text-white px-80 overflow-hidden bg-cover bg-center"
+         style="background-image: url('hero-bg.jpg');">
+<!-- Dark overlay -->
+  <div class="absolute inset-0 bg-black bg-opacity-70 z-0"></div>
+  
+  <!-- Left side: Name & Info -->
+  <div class="flex-1 text-center md:text-left space-y-4 fade-in z-10 md:pr-4">
+    <h1 class="text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-purple-200">
+      Wasif Fazili
+    </h1>
+
+    <p class="text-xl">
+      BE Mechanical Engineering | MBA
+    </p>
+
+    <p class="max-w-lg">
+      Passionate about streamlining workflows, boosting efficiency, and driving measurable results. Experienced in manufacturing and construction, I turn complex processes into smooth, cost-effective operations.
+    </p>
+
+    <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+      <a href="#projects"
+         class="py-3 px-6 bg-white text-blue-600 rounded-lg shadow-lg hover:scale-105 transform transition">
+        View My Work
+      </a>
+
+      <a href="#about"
+         class="py-3 px-6 bg-white text-blue-600 rounded-lg shadow-lg hover:scale-105 transform transition">
+        About Me
+      </a>
+    </div>
+  </div>
+
+  <!-- Right side: Profile Image -->
+  <div class="flex-1 flex justify-center fade-in relative">
+    <div class="w-72 h-72 md:w-96 md:h-96 border-8 border-white shadow-2xl rounded-lg overflow-hidden hover:scale-105 transform transition duration-500 md:-ml-10">
+      <img src="your-photo.jpg"
+           alt="Wasif Fazili"
+           class="object-cover w-full h-full">
+    </div>
+  </div>
+
+</section>
+
+  <!-- About Me -->
+  <section id="about" class="py-20 px-6 container mx-auto text-center fade-in">
+    <h2 class="text-3xl font-bold mb-6">About Me</h2>
+    <p class="text-lg mb-4">
+      I am a Mechanical Engineer with an MBA, bringing hands-on experience in the manufacturing and construction industries. I thrive on streamlining workflows, applying lean methodologies, and ensuring top-quality outcomes. My expertise lies in optimizing processes, improving productivity, and driving cost-effective solutions, helping organizations achieve operational excellence.
+    </p>
+    <p class="text-lg">
+      Skills: ⚙️ Mechanical design, Lean manufacturing | 📈 Project & Leadership | 💡 Business & Analytical | 🤝 Communication & Teamwork
+    </p>
+  </section>
+
+  <!-- Companies I’ve Worked With (Moving Bullets with Clients) -->
+  <section id="companies" class="py-20 px-6 container mx-auto">
+    <h2 class="text-3xl font-bold text-center mb-12 fade-in">Companies I’ve Worked With</h2>
+
+    <ul class="space-y-6 max-w-xl mx-auto">
+      <li class="flex items-center space-x-4 transform -translate-x-20 opacity-0 animate-slideIn">
+        <img src="modern-niagara-logo.png" alt="Modern Niagara Logo" class="h-10 w-10 object-contain">
+        <span class="text-lg font-medium">Modern Niagara</span>
+      </li>
+
+      <!-- Reva Transmission with Clients -->
+      <li class="flex flex-col space-y-2 transform -translate-x-20 opacity-0 animate-slideIn delay-200">
+        <div class="flex items-center space-x-4">
+          <img src="reva-transmission-logo.jpg" alt="Reva Transmission Logo" class="h-10 w-10 object-contain">
+          <span class="text-lg font-medium">Reva Transmission</span>
+        </div>
+        <!-- Clients -->
+        <ul class="flex flex-wrap gap-4 ml-12 mt-1 text-gray-600 font-semibold text-sm">
+          <li class="px-2 py-1 bg-white-200 square-full shadow-sm hover:bg-white-300 transition">Clients : </li>
+          <li class="px-2 py-1 bg-gray-200 rounded-full shadow-sm hover:bg-gray-300 transition">Toyota</li>
+          <li class="px-2 py-1 bg-gray-200 rounded-full shadow-sm hover:bg-gray-300 transition">Yamaha</li>
+          <li class="px-2 py-1 bg-gray-200 rounded-full shadow-sm hover:bg-gray-300 transition">Gabriel India</li>
+        </ul>
+      </li>
+
+      <li class="flex items-center space-x-4 transform -translate-x-20 opacity-0 animate-slideIn delay-400">
+        <img src="continental-hvac-logo.png" alt="Continental Heating and Air Conditioning Systems Logo" class="h-10 w-10 object-contain">
+        <span class="text-lg font-medium">Continental Heating and Air Conditioning Systems</span>
+      </li>
+
+      <li class="flex items-center space-x-4 transform -translate-x-20 opacity-0 animate-slideIn delay-600">
+        <img src="amp-motors-logo.png" alt="AMP MOTORS Pvt.Ltd. Logo" class="h-10 w-10 object-contain">
+        <span class="text-lg font-medium">AMP MOTORS Pvt.Ltd.</span>
+ </div>
+              </li>
+
+
+      </li>
+    </ul>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="py-20 px-6 container mx-auto">
+    <h2 class="text-3xl font-bold text-center mb-12 fade-in">Projects</h2>
+
+    <!-- Project 1 -->
+    <div class="flex flex-col md:flex-row bg-gray-100 rounded-xl p-6 shadow-lg hover:shadow-2xl transition fade-in mb-12">
+      <div class="md:w-1/2 md:pr-6">
+        <h3 class="text-2xl font-bold mb-4">Semi-Automated TIG Welding Machine</h3>
+        <p class="mb-4">Managed full build from scratch: press integration, auto-shield, torch rotation, jig design, weld testing certification. Reduced errors and optimized workflow.</p>
+        <div class="flex space-x-2 mb-4">
+          <button class="tablink py-2 px-4 rounded bg-gradient-to-r from-blue-600 to-purple-600 text-white" onclick="openTab(event,'p1-design')">Design</button>
+          <button class="tablink py-2 px-4 rounded bg-gray-200 text-gray-700" onclick="openTab(event,'p1-automation')">Automation</button>
+          <button class="tablink py-2 px-4 rounded bg-gray-200 text-gray-700" onclick="openTab(event,'p1-testing')">Testing</button>
+          <button class="tablink py-2 px-4 rounded bg-gray-200 text-gray-700" onclick="openTab(event,'p1-impact')">Impact</button>
+        </div>
+        <div id="p1-design" class="tabcontent fade-in">
+          <p class="mb-4">Machine layout, jig design, UTM testing collaboration.</p>
+        </div>
+        <div id="p1-automation" class="tabcontent fade-in" style="display:none;">
+          <p>Auto shield, torch rotation, synchronized press-weld workflow.</p>
+        </div>
+        <div id="p1-testing" class="tabcontent fade-in" style="display:none;">
+          <p>Weld penetration testing and quality verification.</p>
+        </div>
+        <div id="p1-impact" class="tabcontent fade-in" style="display:none;">
+          <p>Reduced errors, increased production efficiency, standardized process.</p>
+        </div>
+      </div>
+      <div class="md:w-1/2 grid grid-cols-2 gap-4 mt-6 md:mt-0">
+        <img src="project1-img1.jpeg" alt="Project 1" class="rounded shadow hover:scale-105 transform transition"></a>
+        <img src="project1-img2.png" alt="Project 1" class="rounded shadow hover:scale-105 transform transition"></a>
+      </div>
+    </div>
+
+    <div id="lightbox1" class="lightbox" onclick="location.href='#';"><img src="project1-img1.jpg"></div>
+    <div id="lightbox2" class="lightbox" onclick="location.href='#';"><img src="project1-img2.jpg"></div>
+
+   <!-- Project 2 -->
+<div class="flex flex-col md:flex-row bg-gray-100 rounded-xl p-6 shadow-lg hover:shadow-2xl transition fade-in mb-12">
+  <div class="md:w-1/2 md:pr-6">
+    <h3 class="text-2xl font-bold mb-4">SOP System for Fabrication & Piping</h3>
+    <p class="mb-4">
+      Developed and implemented a structured SOP system across fabrication and piping operations to standardize workflows, improve safety, and ensure consistent project execution.
+    </p>
+
+    <div class="flex space-x-2 mb-4">
+      <button class="tablink py-2 px-4 rounded bg-gradient-to-r from-blue-600 to-purple-600 text-white"
+        onclick="openTab(event,'p2-responsibilities')">
+        Key Responsibilities
+      </button>
+
+      <button class="tablink py-2 px-4 rounded bg-gray-200 text-gray-700"
+        onclick="openTab(event,'p2-impact')">
+        Impact
+      </button>
+    </div>
+
+    <div id="p2-responsibilities" class="tabcontent">
+      <p>
+        Developed standardized procedures for fabrication and piping operations,
+        coordinated with supervisors, and implemented workflow documentation
+        across shop floor teams.
+      </p>
+    </div>
+
+    <div id="p2-impact" class="tabcontent" style="display:none;">
+      <p>
+        Improved consistency in operations, reduced process variation,
+        and enhanced training efficiency for new workers.
+      </p>
+    </div>
+  </div>
+
+  <div class="md:w-1/2 grid grid-cols-2 gap-4 mt-6 md:mt-0">
+    <img src="project2-img1.png"
+         class="rounded shadow hover:scale-105 transform transition">
+  </div>
+</div>
+
+    <!-- Project 3 -->
+<div class="flex flex-col md:flex-row bg-gray-100 rounded-xl p-6 shadow-lg hover:shadow-2xl transition fade-in mb-12">
+  <div class="md:w-1/2 md:pr-6">
+    <h3 class="text-2xl font-bold mb-4">MTR Document Tracking</h3>
+
+    <p class="mb-4">
+      Created an internal document finder using AI for fast Material Test Report retrieval.
+    </p>
+
+    <div class="flex space-x-2 mb-4">
+
+      <button class="tablink py-2 px-4 rounded bg-gradient-to-r from-blue-600 to-purple-600 text-white"
+        onclick="openTab(event,'p3-responsibilities')">
+        Key Responsibilities
+      </button>
+
+      <button class="tablink py-2 px-4 rounded bg-gray-200 text-gray-700"
+        onclick="openTab(event,'p3-impact')">
+        Impact
+      </button>
+
+    </div>
+
+    <div id="p3-responsibilities" class="tabcontent">
+      <p>
+        Designed and developed a search system to locate MTR documents,
+        organized digital records, and improved document accessibility across teams.
+      </p>
+    </div>
+
+    <div id="p3-impact" class="tabcontent" style="display:none;">
+      <p>
+        Reduced document retrieval time significantly,
+        improved traceability, and supported quality assurance compliance.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="md:w-1/2 grid grid-cols-2 gap-4 mt-6 md:mt-0">
+    <img src="project3-img1.png"
+         class="rounded shadow hover:scale-105 transform transition">
+  </div>
+</div>
+
+<!-- Project 4 -->
+<div class="flex flex-col md:flex-row bg-gray-100 rounded-xl p-6 shadow-lg hover:shadow-2xl transition fade-in mb-12">
+  <div class="md:w-1/2 md:pr-6">
+
+    <h3 class="text-2xl font-bold mb-4">Lean Shop Floor Optimization</h3>
+
+    <p class="mb-4">
+      Implemented lean workflows and visual management systems
+      to improve efficiency and reduce waste on the shop floor.
+    </p>
+
+    <div class="flex space-x-2 mb-4">
+
+      <button class="tablink py-2 px-4 rounded bg-gradient-to-r from-blue-600 to-purple-600 text-white"
+        onclick="openTab(event,'p4-responsibilities')">
+        Key Responsibilities
+      </button>
+
+      <button class="tablink py-2 px-4 rounded bg-gray-200 text-gray-700"
+        onclick="openTab(event,'p4-impact')">
+        Impact
+      </button>
+
+    </div>
+
+    <div id="p4-responsibilities" class="tabcontent">
+      <p>
+        Analyzed shop floor workflows, implemented visual process mapping,
+        and introduced lean practices to optimize production flow.
+      </p>
+    </div>
+
+    <div id="p4-impact" class="tabcontent" style="display:none;">
+      <p>
+        Improved operational efficiency, reduced process waste,
+        and enhanced productivity across fabrication activities.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="md:w-1/2 grid grid-cols-2 gap-4 mt-6 md:mt-0">
+    <img src="project4-img1.png"
+         class="rounded shadow hover:scale-105 transform transition">
+
+    <img src="project4-img2.png"
+         class="rounded shadow hover:scale-105 transform transition">
+  </div>
+</div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-20 px-6 bg-gradient-to-r from-blue-600 to-purple-600 text-white text-center fade-in">
+    <h2 class="text-3xl font-bold mb-6">Contact Me</h2>
+    <div class="flex flex-col md:flex-row justify-center gap-6 text-lg">
+      <a href="mailto:wasiffazili@gmail.com" class="flex items-center gap-2 hover:underline"><span>📧</span> wasiffazili@gmail.com</a>
+      <a href="https://www.linkedin.com/in/wasif-f-1a94b9208" class="flex items-center gap-2 hover:underline"><span>💼</span>linkedin</a>
+      <a href="#" class="flex items-center gap-2 hover:underline"><span>🐙</span> GitHub</a>
+    </div>
+  </section>
+
+  <footer class="py-6 text-center text-gray-200">
+    &copy; 2026 Wasif Fazili. All rights reserved.
+  </footer>
+
+</body>
+</html>
